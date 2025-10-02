@@ -2,23 +2,23 @@ name: Java CI with Maven
 
 on:
   pull_request:
-    branches: [ main ]
+    branches: [ main ]  #Trigger workflow for PRs to the main branch.
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest #Use the latest Ubuntu environment for the build.
 
     steps:
       - uses: actions/checkout@v3
 
-      - name: Set up JDK 17
+      - name: Set up JDK 17 #Set up JDK 17 for Maven builds.
         uses: actions/setup-java@v3
         with:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Build with Maven
+      - name: Build with Maven #Use Maven to compile.
         run: mvn -B package --file pom.xml
 
-      - name: Run tests
+      - name: Run tests #Run the tests after the build.
         run: mvn test

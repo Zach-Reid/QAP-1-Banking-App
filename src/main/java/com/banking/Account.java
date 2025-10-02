@@ -1,5 +1,5 @@
 package com.banking;
-
+//Account class: Represents a single account, allows for checking balance, depositing/withdrawing.
 public class Account {
     private final String accountId;
     private double balance;
@@ -19,14 +19,14 @@ public class Account {
     public double getBalance() {
         return balance;
     }
-
+    //Checks if the deposit amount is positive.
     public void deposit(double amount) {
         if (amount <= 0) {
             throw new IllegalArgumentException("Deposit amount must be positive.");
         }
         balance += amount;
     }
-
+    //Checks if the withdrawal amount is positive and makes sure it stays in the available balance.
     public void withdraw(double amount) {
         if (amount <= 0) {
             throw new IllegalArgumentException("Withdrawal amount must be positive.");

@@ -3,7 +3,7 @@ package com.banking;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+//Unit tests to ensure functionality, including depositing, withdrawing, and testing invalid actions.
 public class BankTest {
 
     @Test
